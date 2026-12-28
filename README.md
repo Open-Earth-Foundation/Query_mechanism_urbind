@@ -1186,6 +1186,11 @@ Automated development workflow is available at `.github/workflows/develop.yml`.
 It runs tests for PRs targeting `main` and for pushes to `main`; image build and EKS deploy run only on `main` branch runs (push/manual dispatch).
 Dependency lockfile changes to `uv.lock` also trigger the test workflow so Dependabot lockfile PRs are verified.
 
+Datadog on the frontend
+
+- `k8s/frontend-deployment.yml` pins the injected Datadog JavaScript tracer to v5 because v6 needs Node 22 and the frontend image uses Node 20. Update the `admission.datadoghq.com/js-lib.version` annotation when the image moves to Node 22.
+- The injected libraries count toward the pod's `ephemeral-storage` limit. Exceeding it evicts the whole pod, so check their size before lowering the limit.
+
 CORS and auth notes
 
 - Restrict `API_CORS_ORIGINS` in `k8s/backend-configmap.yml` to the deployed frontend origin(s) only, for example `https://urbind-query-mechanism.openearth.dev`.
