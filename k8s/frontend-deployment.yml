@@ -10,8 +10,13 @@ spec:
       app: urbind-query-mechanism-frontend
   template:
     metadata:
+      annotations:
+        # Inject only the JS tracer. v5 is the newest major that supports the image's Node 20.
+        admission.datadoghq.com/js-lib.version: "v5"
       labels:
         app: urbind-query-mechanism-frontend
+        # Newer Datadog Cluster Agents can ignore the annotation above without this label.
+        admission.datadoghq.com/enabled: "true"
     spec:
       containers:
         - name: frontend
@@ -39,11 +44,12 @@ spec:
             requests:
               cpu: "50m"
               memory: "128Mi"
-              ephemeral-storage: "128Mi"
+              ephemeral-storage: "256Mi"
             limits:
               cpu: "200m"
               memory: "256Mi"
-              ephemeral-storage: "256Mi"
+              # Injected Datadog libraries count toward this limit.
+              ephemeral-storage: "1Gi"
           readinessProbe:
             httpGet:
               path: /healthz
