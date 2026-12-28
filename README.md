@@ -1188,7 +1188,7 @@ Dependency lockfile changes to `uv.lock` also trigger the test workflow so Depen
 
 Datadog on the frontend
 
-- `k8s/frontend-deployment.yml` pins the injected Datadog JavaScript tracer to v5 because v6 needs Node 22 and the frontend image uses Node 20. Update the `admission.datadoghq.com/js-lib.version` annotation when the image moves to Node 22.
+- `k8s/frontend-deployment.yml` pins the injected Datadog JavaScript tracer to v5 because v6 needs Node 22 and the frontend image uses Node 20. Update the `admission.datadoghq.com/js-lib.version` annotation when the image moves to Node 22. Keep the `admission.datadoghq.com/enabled: "true"` label: without it, newer Datadog Cluster Agents can ignore the annotation and inject every default language.
 - The injected libraries count toward the pod's `ephemeral-storage` limit. Exceeding it evicts the whole pod, so check their size before lowering the limit.
 
 CORS and auth notes

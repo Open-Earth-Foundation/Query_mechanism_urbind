@@ -15,6 +15,8 @@ spec:
         admission.datadoghq.com/js-lib.version: "v5"
       labels:
         app: urbind-query-mechanism-frontend
+        # Newer Datadog Cluster Agents can ignore the annotation above without this label.
+        admission.datadoghq.com/enabled: "true"
     spec:
       containers:
         - name: frontend
@@ -42,7 +44,7 @@ spec:
             requests:
               cpu: "50m"
               memory: "128Mi"
-              ephemeral-storage: "128Mi"
+              ephemeral-storage: "256Mi"
             limits:
               cpu: "200m"
               memory: "256Mi"
